@@ -2,7 +2,7 @@
 [build]
   publish = "_site"
   # Publica só o site: as páginas, assets/ e fotos/web/. O dossier, os originais e as ferramentas ficam de fora.
-  command = "python3 build.py && rm -rf _site && mkdir -p _site/fotos && cp *.html _site/ && cp -R assets _site/assets && cp -R fotos/web _site/fotos/web && rm -f _site/fotos/web/LEIA-ME.md _site/fotos/web/_resumo.jpg _site/fotos/web/touca-antiga-recorte/_previa.jpg"
+  command = "python3 build.py && rm -rf _site && mkdir -p _site/fotos && cp *.html robots.txt sitemap.xml _site/ && cp -R assets _site/assets && cp -R fotos/web _site/fotos/web && rm -f _site/fotos/web/LEIA-ME.md _site/fotos/web/_resumo.jpg _site/fotos/web/touca-antiga-recorte/_previa.jpg"
 
 [[headers]]
   for = "/*"

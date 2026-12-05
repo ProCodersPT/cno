@@ -226,18 +226,6 @@
     $$("[data-count]").forEach(el => ScrollTrigger.create({ trigger: el, start: "top 85%", once: true, onEnter: () => count(el) }));
     gsap.from(".stat", { y: 50, opacity: 0, duration: 1.2, ease: "expo.out", stagger: .1, scrollTrigger: { trigger: ".stats", start: "top 75%" } });
 
-    /* journey: horizontal on desktop */
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 901px)", () => {
-      const track = $(".journey__track");
-      if (!track) return;
-      const dist = () => track.scrollWidth - innerWidth;
-      gsap.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: ".journey", pin: ".journey__pin", start: "top top", end: () => "+=" + dist(), scrub: .8, invalidateOnRefresh: true, anticipatePin: 1 } });
-    });
-    mm.add("(max-width: 900px)", () => {
-      $$(".lap").forEach(l => gsap.from(l, { y: 40, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: l, start: "top 85%" } }));
-    });
-
     /* headings rise */
     $$(".reveal").forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
     $$(".h2:not(.reveal)").forEach(h => gsap.from(h, { y: 60, opacity: 0, duration: 1.3, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%" } }));
